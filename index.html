@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);padding-top:24px;margin-top:64px;color:v
 <section class="try"><h2>Try it</h2>
 <p>With an Entra app registration and a sealing key (the
 <a href="https://github.com/byward-dev/byward/blob/main/docs/how-to/quickstart-entra.md">quickstart</a> walks through both):</p>
-<pre><code>docker run --rm -p 8080:8080 \
+<pre><code>docker run --rm -p 8080:8080 --user "$(id -u):$(id -g)" \
   -v "$PWD/byward-data:/var/lib/byward" \
   -v "$PWD/entra-client-secret:/run/secrets/entra-client-secret:ro" \
   -e BYWARD_PUBLIC_URL=https://mcp.example.com/mcp \
